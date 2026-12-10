@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Library · Charlie Wu</title>
+  <meta name="description"
+    content="Talk notes and research code by Charlie Wu in algebraic geometry and number theory.">
+  <meta name="theme-color" content="#faf9f6">
+  <link rel="canonical" href="https://cwu4570.github.io/Library.html">
+  <link rel="icon" href="nodal-cubic-favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="site.css">
+
+  <style>
+    /* Hide the new button on desktop and when JavaScript is unavailable. */
+    .site-header .nav-toggle {
+      display: none;
+    }
+
+    /* All layout changes are limited to mobile screens. */
+    @media screen and (max-width: 700px) {
+      .site-header.nav-ready .header-inner {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: .65rem 1rem;
+        padding-block: .7rem;
+      }
+
+      .site-header.nav-ready .nav-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex: 0 0 auto;
+        min-width: 72px;
+        min-height: 44px;
+        padding: .45rem .8rem;
+        font: 600 .875rem/1 var(--sans);
+        color: var(--heading);
+        background: transparent;
+        border: 1px solid var(--line);
+        border-radius: 4px;
+        cursor: pointer;
+        appearance: none;
+      }
+
+      .site-header .nav-toggle:focus-visible {
+        outline: 2px solid var(--link);
+        outline-offset: 4px;
+      }
+
+      /* The expanded menu appears below the name and button. */
+      .site-header.nav-ready .site-nav {
+        flex: 0 0 100%;
+        min-width: 0;
+        padding-top: .5rem;
+        border-top: 1px solid var(--line);
+      }
+
+      /* Without JavaScript, the original navigation remains visible. */
+      .site-header.nav-ready .nav-toggle[aria-expanded="false"]+.site-nav {
+        display: none;
+      }
+
+      .site-header .site-nav ul {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: .25rem 1rem;
+      }
+
+      .site-header.nav-ready .site-nav a {
+        display: flex;
+        align-items: center;
+        width: 100%;
+        min-height: 44px;
+        padding-block: .4rem;
+      }
+    }
+
+    .library-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .25rem clamp(1rem, 4vw, 2rem);
+      max-width: 74ch;
+      margin: 0 0 2rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .library-tabs a {
+      display: inline-flex;
+      font-weight: 600;
+      align-items: center;
+      min-height: 44px;
+      padding: .45rem 0 .65rem;
+      margin-bottom: -1px;
+      border-bottom: 2px solid transparent;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .library-tabs [role="tab"] {
+      text-decoration: none;
+    }
+
+    .library-tabs a:hover {
+      color: var(--heading);
+      border-color: var(--line);
+    }
+
+    .library-tabs [aria-selected="true"] {
+      color: var(--heading);
+      font-weight: 600;
+      border-color: var(--link);
+    }
+
+    main section {
+      max-width: 74ch;
+      scroll-margin-top: 100vh;
+    }
+
+    main section:focus-visible {
+      outline: 2px solid var(--link);
+      outline-offset: 6px;
+    }
+
+    .resource-list h3 {
+      margin: 0 0 .8rem;
+      font: 600 1.125rem/1.4 var(--sans);
+    }
+
+    @media screen {
+      /* Keep the links usable as tabs in previews that block scripts. */
+      @supports selector(main:has(:target)) {
+
+        main:has(.library-tabs[role="navigation"]):has(#computation:target) #talk-notes,
+        main:has(.library-tabs[role="navigation"]):not(:has(#computation:target)) #computation {
+          display: none;
+        }
+
+        .library-tabs[role="navigation"] a {
+          text-decoration: none;
+        }
+
+        main:has(#computation:target) .library-tabs[role="navigation"] #tab-computation,
+        main:not(:has(#computation:target)) .library-tabs[role="navigation"] #tab-talk-notes {
+          color: var(--heading);
+          font-weight: 600;
+          border-color: var(--link);
+        }
+
+        .library-tabs[role="navigation"]~section>h2 {
+          display: none;
+        }
+      }
+
+      /* The active tab supplies the visible title. Retain the heading for navigation. */
+      [role="tabpanel"]>h2 {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+      }
+
+      [role="tabpanel"][hidden] {
+        display: none;
+      }
+    }
+
+    @media print {
+
+      .library-tabs,
+      .back-to-top {
+        display: none;
+      }
+
+      [role="tabpanel"][hidden] {
+        display: block;
+      }
+    }
+
+    /* Keep the content centered at the same position on short and long pages. */
+    @media screen {
+      html {
+        overflow-y: scroll;
+      }
+
+      @supports (scrollbar-gutter: stable) {
+        html {
+          overflow-y: auto;
+          scrollbar-gutter: stable;
+        }
+      }
+    }
+
+    /* Let MathJax measure inactive content using the same width and font.
+       Clip it so it takes up no space and cannot appear over the active tab. */
+    html.measuring-math main {
+      position: relative;
+    }
+
+    html.measuring-math .library-tabs~section[hidden] {
+      display: block !important;
+      position: absolute;
+      inset: 0 0 auto;
+      height: 0;
+      overflow: hidden;
+      visibility: hidden;
+      pointer-events: none;
+    }
+  </style>
+
+  <meta property="og:title" content="Library · Charlie Wu">
+  <meta property="og:description"
+    content="Talk notes and research code by Charlie Wu in algebraic geometry and number theory.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://cwu4570.github.io/Library.html">
+
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"></script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-name" href="index.html">Charlie Wu</a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-navigation">
+        Menu
+      </button>
+
+      <nav id="main-navigation" class="site-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="Research.html">Research</a></li>
+          <li><a href="Library.html" aria-current="page">Library</a></li>
+          <li><a href="Teaching.html">Seminars and Teaching</a></li>
+          <li><a href="Gallery.html">Gallery</a></li>
+          <li><a href="Contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container" tabindex="-1">
+    <h1>Library</h1>
+    <div class="library-tabs" role="navigation" aria-label="Library sections">
+      <a id="tab-talk-notes" href="#talk-notes">Talk Notes</a>
+      <a id="tab-computation" href="#computation">Computation</a>
+    </div>
+
+    <section id="talk-notes" aria-labelledby="notes-heading">
+      <h2 id="notes-heading">Talk Notes</h2>
+      <div class="prose page-intro">
+        <p>I use these notes to keep my place during talks. Some arguments may be hard to follow
+          without the talk, and there may be mistakes.</p>
+      </div>
+      <ol class="resource-list" role="list">
+        <li>
+          <h3><a href="files/Breuil-Kisin Twist.pdf" target="_blank" rel="noopener">Breuil-Kisin Twist
+            </a></h3>
+          <p>This talk defines the Breuil-Kisin twist, which is the object which plays the role of a Tate twist in the
+            category of prismatic $F$-crystals. Much of this talk is based on work in <a
+              href="https://arxiv.org/abs/2201.06120" target="_blank" rel="noopener">this</a> paper by Bhargav Bhatt and
+            Jacob Lurie. The talk was part of a learning seminar on <a
+              href="https://intlpress.com/JDetail/1805782151167696898" target="_blank" rel="noopener">this</a> paper
+            by Bhargav Bhatt and Peter Scholze, and the learning seminar was organized by <a
+              href="https://alex-youcis.github.io/index.html" target="_blank" rel="noopener">Alex Youcis</a>.
+          </p>
+        </li>
+        <li>
+          <h3><a href="files/Fourier Transform and Weights Talk.pdf" target="_blank" rel="noopener">Fourier Transform
+              and
+              Weights
+            </a></h3>
+          <p>We complete the proof of the Weil conjectures by using Laumon's Fourier transform for $\ell$-adic sheaves
+            on
+            $\mathbb{A}^1_{\mathbb{F}_q}$. This talk was based on some of the material in <a
+              href="https://link.springer.com/book/10.1007/978-3-662-04576-3" target="_blank" rel="noopener">this</a>
+            book
+            by Reinhardt Kiehl and Rainer Weissauer. This talk was part of a learning seminar on the Weil conjectures
+            organized by <a href="https://eldenelmanto.com/" target="_blank" rel="noopener">Elden
+              Elmanto</a> and <a href="https://www.math.toronto.edu/nick/" target="_blank" rel="noopener">Nick
+              Rozenblyum</a> from January 2025 to April 2025.</p>
+        </li>
+        <li>
+          <h3><a href="files/Colloit-Thelen-Voison Integral Hodge Conjecture Talk.pdf" target="_blank"
+              rel="noopener">Unramified Cohomology and the Integral Hodge Conjecture
+            </a></h3>
+          <p>We use unramified cohomology to give a counterexample to the integral Hodge conjecture for codimension two
+            cycles. This is based on <a href="https://arxiv.org/abs/1005.2778" target="_blank" rel="noopener">this</a>
+            paper "Cohomologie non ramifiée et conjecture de Hodge entière
+            " by Jean-Louis Colliot-Thélène and Claire Voisin. This talk was given as part of a learning seminar on
+            unramified cohomology organized by <a href="https://eldenelmanto.com/" target="_blank" rel="noopener">Elden
+              Elmanto</a> during the fall of 2024.</p>
+        </li>
+        <li>
+          <h3><a href="files/Non-AbelianHodgeTheory.pdf" target="_blank" rel="noopener">Non-Abelian Hodge Theory</a>
+          </h3>
+          <p>We introduce the ideas of Non-Abelian Hodge theory and we
+            discuss how to study complex variations of Hodge structure on a space by studying its non-abelian cohomology
+            theories. This talk was loosely based on the ideas in Carlos Simpson&#x27;s amazing <a
+              href="https://homepages.math.uic.edu/~libgober/math555/export/simpson92.pdf" target="_blank"
+              rel="noopener">paper</a> "Higgs bundles and Local Systems".</p>
+        </li>
+        <li>
+          <h3><a href="files/SixFunctorsTalk.pdf" target="_blank" rel="noopener">Six Functor Formalisms</a></h3>
+          <p>This talk introduces Grothendieck&#x27;s six operations. This talk is
+            based on <a href="https://homepages.warwick.ac.uk/staff/Martin.Gallauer/docs/m6ff.pdf" target="_blank"
+              rel="noopener">these</a> notes by Martin Gallauer ​and was part of a series of talks for an Étale
+            cohomology learning seminar hosted at the University of Toronto in the summer of 2024.</p>
+        </li>
+        <li>
+          <h3><a href="files/EtaleFundamentalGroupTalk.pdf" target="_blank" rel="noopener">Étale Fundamental Groups</a>
+          </h3>
+          <p>This talk introduces Étale fundamental groups and computes
+            some basic examples and examples of related objects, such as the prime-to-p part of the Étale fundamental
+            group for curves over fields of characteristic p. This talk is based on <a
+              href="https://www.amazon.com/%C3%89tale-Cohomology-PMS-33-Princeton-Mathematical/dp/0691171106"
+              target="_blank" rel="noopener">this</a> book by James Milne, and was part of a series of talks for an
+            Étale
+            cohomology
+            learning seminar hosted at the University of Toronto in the summer of 2024.</p>
+        </li>
+        <li>
+          <h3><a href="files/LinkagesTalk.pdf" target="_blank" rel="noopener">Why an Engineer Can Draw Better Than
+              You</a>
+          </h3>
+          <p>We introduce mechanical linkages and then we
+            draw all (bounded components of) algebraic curves with them. This talk was based on <a
+              href="https://www.math.ucdavis.edu/~kapovich/EPR/KM_2002.pdf" target="_blank" rel="noopener">this</a>
+            paper
+            by Michael Kapovich and John J. Millson, and the talk is intended for an
+            audience of graduate students.</p>
+        </li>
+        <li>
+          <h3><a href="files/GromovWittenNotes.pdf" target="_blank" rel="noopener">Counting Curves and Gromov-Witten
+              Invariants</a></h3>
+          <p>We discuss how to count curves by
+            Gromov-Witten invariants, and then we discuss the Gromov-Witten theory of the projective plane. This talk
+            was
+            based on <a href="https://arxiv.org/abs/1407.1260" target="_blank" rel="noopener">these</a> notes by Simon
+            Rose.</p>
+        </li>
+        <li>
+          <h3><a href="files/CharacterVarietiesTalkNotes.pdf" target="_blank" rel="noopener">Character Varieties</a>
+          </h3>
+          <p>We review the notion of a character variety, and then we compute the tangent space of a smooth point in
+            terms of group cohomology. This talk was based on 
+            <a href="https://arxiv.org/abs/0902.2589" target="_blank" rel="noopener">this</a>
+
+            paper by Adam Sikora and was given as a part of a series of talks for a <a
+              href="https://www.daniellitt.com/rigid-local-systems" target="_blank" rel="noopener">learning seminar</a>
+            on
+            rigid local systems.
+          </p>
+        </li>
+        <li>
+          <h3><a href="files/1344FinalProject.pdf">Symplectic
+              Toric Manifolds</a></h3>
+          <p>We review the notion of a symplectic toric manifold, and then we use morse theory to
+            compute the homology of these manifolds. This talk was based on <a
+              href="https://people.math.ethz.ch/~acannas/Papers/toric.pdf" target="_blank"
+              rel="noopener">these</a> notes
+            by Ana Cannas da Silva.<br></p>
+        </li>
+      </ol>
+      <p class="back-to-top"><a href="#talk-notes">Back to top</a></p>
+    </section>
+
+    <section id="computation" aria-labelledby="computation-heading">
+      <h2 id="computation-heading">Computation</h2>
+      <div class="prose page-intro">
+        <p>This is a repository for some computational projects I have been involved in.</p>
+        <ol class="resource-list" role="list">
+          <li>
+            <h3><a href="https://github.com/cwu4570/ClassifyingRationals/tree/main" target="_blank"
+                rel="noopener">Vanishing
+                sums of roots of unity</a></h3>
+            <p>This algorithm takes a natural number $n$ and
+              produces all irreducible $k$-tuples of roots of unity which sum to zero, where $k$ ranges from $1$ to $n$.
+              The algorithm comes from Lemma $19$ of Lisovyy and Tykhyy’s
+              <a href="https://arxiv.org/abs/0809.4873" target="_blank" rel="noopener">paper</a> on algebraic solutions
+              of
+              the Painlevé VI equation.
+              Special thanks to <a href="https://sachagoldman.com/" target="_blank" rel="noopener">Sacha
+                Goldman</a>, who did much of the heavy lifting.
+            </p>
+          </li>
+        </ol>
+    </section>
+  </main>
+
+  <script>
+    // Give inactive tabs a measurable width during the initial MathJax pass.
+    // The formulas themselves use the site's ordinary inline TeX syntax.
+    document.documentElement.classList.add('measuring-math');
+    document.addEventListener('DOMContentLoaded', () => {
+      const finish = () => document.documentElement.classList.remove('measuring-math');
+      const startup = window.MathJax && window.MathJax.startup;
+      const ready = startup && startup.promise;
+      if (ready) ready.then(finish, finish);
+      else finish();
+    }, { once: true });
+  </script>
+
+  <script>
+    (() => {
+      const bar = document.querySelector('.library-tabs');
+      const tabs = Array.from(bar.querySelectorAll('a'));
+      const panels = tabs.map(tab => document.getElementById(tab.hash.slice(1)));
+
+      // Without JavaScript these links jump to two ordinary, visible sections.
+      bar.setAttribute('role', 'tablist');
+      tabs.forEach((tab, i) => {
+        tab.setAttribute('role', 'tab');
+        tab.setAttribute('aria-controls', panels[i].id);
+        panels[i].setAttribute('role', 'tabpanel');
+        panels[i].setAttribute('aria-labelledby', tab.id);
+        panels[i].tabIndex = 0;
+      });
+
+      function show(index) {
+        // A shorter panel must still leave enough room for the current scroll position.
+        if (typeof window.scrollY === 'number' && bar.getBoundingClientRect().bottom > 0) {
+          document.body.style.minHeight = window.scrollY ? 'calc(100vh + ' + window.scrollY + 'px)' : '';
+        }
+        tabs.forEach((tab, i) => {
+          const selected = i === index;
+          tab.setAttribute('aria-selected', String(selected));
+          tab.tabIndex = selected ? 0 : -1;
+          panels[i].hidden = !selected;
+        });
+      }
+
+      function fromURL() {
+        const hash = location.hash === '#code' ? '#computation' : location.hash;
+        const index = hash ? tabs.findIndex(tab => tab.hash === hash) : 0;
+        if (index !== -1) show(index);
+      }
+
+      function select(index) {
+        const tab = tabs[index];
+        if (location.hash !== tab.hash) {
+          try {
+            history.pushState(null, '', tab.hash);
+          } catch {
+            location.hash = tab.hash;
+          }
+        }
+        show(index);
+        tab.focus({ preventScroll: true });
+      }
+
+      tabs.forEach((tab, i) => {
+        tab.addEventListener('click', event => {
+          if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+          event.preventDefault();
+          select(i);
+        });
+        tab.addEventListener('keydown', event => {
+          if (event.altKey || event.ctrlKey || event.metaKey) return;
+          let next;
+          switch (event.key) {
+            case 'ArrowLeft': next = (i + tabs.length - 1) % tabs.length; break;
+            case 'ArrowRight': next = (i + 1) % tabs.length; break;
+            case 'Home': next = 0; break;
+            case 'End': next = tabs.length - 1; break;
+            case ' ':
+            case 'Enter': next = i; break;
+            default: return;
+          }
+          event.preventDefault();
+          select(next);
+        });
+      });
+
+      show(0);
+      fromURL();
+      window.addEventListener('popstate', fromURL);
+      window.addEventListener('hashchange', fromURL);
+    })();
+  </script>
+
+  <script>
+    (() => {
+      const header = document.querySelector(".site-header");
+      if (!header) return;
+
+      const button = header.querySelector(".nav-toggle");
+      const navigation = header.querySelector("#main-navigation");
+      if (!button || !navigation) return;
+
+      const mobile = window.matchMedia("screen and (max-width: 700px)");
+
+      function setOpen(open) {
+        button.setAttribute("aria-expanded", String(open));
+        button.textContent = open ? "Close" : "Menu";
+      }
+
+      button.addEventListener("click", () => {
+        setOpen(button.getAttribute("aria-expanded") !== "true");
+      });
+
+      header.addEventListener("keydown", (event) => {
+        if (
+          event.key === "Escape" &&
+          mobile.matches &&
+          button.getAttribute("aria-expanded") === "true"
+        ) {
+          event.preventDefault();
+          setOpen(false);
+          button.focus();
+        }
+      });
+
+      function focusNavigation() {
+        const link =
+          navigation.querySelector('[aria-current="page"]') ||
+          navigation.querySelector("a");
+        if (link) link.focus();
+      }
+
+      // Handle browsers that blur the hidden button before the resize event.
+      button.addEventListener("blur", (event) => {
+        if (!mobile.matches && event.relatedTarget === null) {
+          focusNavigation();
+        }
+      });
+
+      function syncWithScreenSize() {
+        const focusedElement = document.activeElement;
+        setOpen(!mobile.matches);
+
+        // Move keyboard focus if resizing hides the focused control.
+        if (mobile.matches && navigation.contains(focusedElement)) {
+          button.focus();
+        } else if (!mobile.matches && focusedElement === button) {
+          focusNavigation();
+        }
+      }
+
+      if (typeof mobile.addEventListener === "function") {
+        mobile.addEventListener("change", syncWithScreenSize);
+      } else {
+        mobile.addListener(syncWithScreenSize);
+      }
+
+      header.classList.add("nav-ready");
+      syncWithScreenSize();
+    })();
+  </script>
+</body>
+
+</html>

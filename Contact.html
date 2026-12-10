@@ -66,7 +66,7 @@
         display: none;
       }
 
-      .site-header.nav-ready .site-nav ul {
+      .site-header .site-nav ul {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: .25rem 1rem;
@@ -78,6 +78,13 @@
         width: 100%;
         min-height: 44px;
         padding-block: .4rem;
+      }
+    }
+    /* Keep the content centered at the same position on short and long pages. */
+    @media screen {
+      html { overflow-y: scroll; }
+      @supports (scrollbar-gutter: stable) {
+        html { overflow-y: auto; scrollbar-gutter: stable; }
       }
     }
   </style>
@@ -103,9 +110,8 @@
         <ul>
           <li><a href="index.html">Home</a></li>
           <li><a href="Research.html">Research</a></li>
-          <li><a href="Talk-Notes.html">Talk Notes</a></li>
-          <li><a href="Coding-Projects.html">Code</a></li>
-          <li><a href="Teaching.html">Teaching</a></li>
+          <li><a href="Library.html">Library</a></li>
+          <li><a href="Teaching.html">Seminars and Teaching</a></li>
           <li><a href="Gallery.html">Gallery</a></li>
           <li><a href="Contact.html" aria-current="page">Contact</a></li>
         </ul>

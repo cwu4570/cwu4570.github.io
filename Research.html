@@ -15,10 +15,6 @@
   <link rel="stylesheet" href="site.css">
 
   <style>
-    html {
-      scrollbar-gutter: stable;
-    }
-
     /* Remove publication numbers and the list's indentation. */
     .publication-list {
       list-style: none;
@@ -28,6 +24,13 @@
     /* Remove the additional indentation on each paper. */
     .publication-list>.publication {
       padding-left: 0;
+    }
+    /* Keep the content centered at the same position on short and long pages. */
+    @media screen {
+      html { overflow-y: scroll; }
+      @supports (scrollbar-gutter: stable) {
+        html { overflow-y: auto; scrollbar-gutter: stable; }
+      }
     }
   </style>
 
@@ -83,7 +86,7 @@
         display: none;
       }
 
-      .site-header.nav-ready .site-nav ul {
+      .site-header .site-nav ul {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: .25rem 1rem;
@@ -130,9 +133,8 @@
         <ul>
           <li><a href="index.html">Home</a></li>
           <li><a href="Research.html" aria-current="page">Research</a></li>
-          <li><a href="Talk-Notes.html">Talk Notes</a></li>
-          <li><a href="Coding-Projects.html">Code</a></li>
-          <li><a href="Teaching.html">Teaching</a></li>
+          <li><a href="Library.html">Library</a></li>
+          <li><a href="Teaching.html">Seminars and Teaching</a></li>
           <li><a href="Gallery.html">Gallery</a></li>
           <li><a href="Contact.html">Contact</a></li>
         </ul>

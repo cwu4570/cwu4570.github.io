@@ -4,8 +4,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Teaching · Charlie Wu</title>
-  <meta name="description" content="Teaching information for Charlie Wu.">
+  <title>Seminars and Teaching · Charlie Wu</title>
+  <meta name="description" content="Seminars and courses organized or taught by Charlie Wu.">
   <meta name="theme-color" content="#faf9f6">
   <link rel="canonical" href="https://cwu4570.github.io/Teaching.html">
   <link rel="icon" href="nodal-cubic-favicon.svg" type="image/svg+xml">
@@ -66,7 +66,7 @@
         display: none;
       }
 
-      .site-header.nav-ready .site-nav ul {
+      .site-header .site-nav ul {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: .25rem 1rem;
@@ -80,10 +80,122 @@
         padding-block: .4rem;
       }
     }
+
+    .teaching-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .25rem clamp(1rem, 4vw, 2rem);
+      max-width: 74ch;
+      margin: 0 0 2rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .teaching-tabs a {
+      display: inline-flex;
+      font-weight: 600;
+      align-items: center;
+      min-height: 44px;
+      padding: .45rem 0 .65rem;
+      margin-bottom: -1px;
+      border-bottom: 2px solid transparent;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .teaching-tabs [role="tab"] {
+      text-decoration: none;
+    }
+
+    .teaching-tabs a:hover {
+      color: var(--heading);
+      border-color: var(--line);
+    }
+
+    .teaching-tabs [aria-selected="true"] {
+      color: var(--heading);
+      font-weight: 600;
+      border-color: var(--link);
+    }
+
+    main section {
+      max-width: 74ch;
+      scroll-margin-top: 100vh;
+    }
+
+    main section:focus-visible {
+      outline: 2px solid var(--link);
+      outline-offset: 6px;
+    }
+
+    @media screen {
+      /* Keep the links usable as tabs in previews that block scripts. */
+      @supports selector(main:has(:target)) {
+
+        main:has(.teaching-tabs[role="navigation"]):has(#teaching:target) #seminars,
+        main:has(.teaching-tabs[role="navigation"]):not(:has(#teaching:target)) #teaching {
+          display: none;
+        }
+
+        .teaching-tabs[role="navigation"] a {
+          text-decoration: none;
+        }
+
+        main:has(#teaching:target) .teaching-tabs[role="navigation"] #tab-teaching,
+        main:not(:has(#teaching:target)) .teaching-tabs[role="navigation"] #tab-seminars {
+          color: var(--heading);
+          font-weight: 600;
+          border-color: var(--link);
+        }
+
+        .teaching-tabs[role="navigation"]~section>h2 {
+          display: none;
+        }
+      }
+
+      /* The active tab supplies the visible title. Retain the heading for navigation. */
+      [role="tabpanel"]>h2 {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+      }
+
+      [role="tabpanel"][hidden] {
+        display: none;
+      }
+    }
+
+    @media print {
+
+      .teaching-tabs,
+      .back-to-top {
+        display: none;
+      }
+
+      [role="tabpanel"][hidden] {
+        display: block;
+      }
+    }
+
+    /* Keep the content centered at the same position on short and long pages. */
+    @media screen {
+      html {
+        overflow-y: scroll;
+      }
+
+      @supports (scrollbar-gutter: stable) {
+        html {
+          overflow-y: auto;
+          scrollbar-gutter: stable;
+        }
+      }
+    }
   </style>
 
-  <meta property="og:title" content="Teaching · Charlie Wu">
-  <meta property="og:description" content="Teaching information for Charlie Wu.">
+  <meta property="og:title" content="Seminars and Teaching · Charlie Wu">
+  <meta property="og:description" content="Seminars and courses organized or taught by Charlie Wu.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://cwu4570.github.io/Teaching.html">
 </head>
@@ -103,9 +215,8 @@
         <ul>
           <li><a href="index.html">Home</a></li>
           <li><a href="Research.html">Research</a></li>
-          <li><a href="Talk-Notes.html">Talk Notes</a></li>
-          <li><a href="Coding-Projects.html">Code</a></li>
-          <li><a href="Teaching.html" aria-current="page">Teaching</a></li>
+          <li><a href="Library.html">Library</a></li>
+          <li><a href="Teaching.html" aria-current="page">Seminars and Teaching</a></li>
           <li><a href="Gallery.html">Gallery</a></li>
           <li><a href="Contact.html">Contact</a></li>
         </ul>
@@ -114,12 +225,100 @@
   </header>
 
   <main id="main" class="container" tabindex="-1">
-    <h1>Teaching</h1>
-    <div class="prose">
-      <h2>Currently teaching</h2>
-      <p>Nothing! Go outside, we&#x27;re on summer break!</p>
+    <h1>Seminars and Teaching</h1>
+    <div class="teaching-tabs" role="navigation" aria-label="Seminars and teaching sections">
+      <a id="tab-seminars" href="#seminars">Seminars</a>
+      <a id="tab-teaching" href="#teaching">Teaching</a>
     </div>
+
+    <section id="seminars" aria-labelledby="seminars-heading">
+      <h2 id="seminars-heading">Seminars</h2>
+      <p>No public seminars are listed at the moment. Stay tuned!</p>
+    </section>
+
+    <section id="teaching" aria-labelledby="teaching-heading">
+      <h2 id="teaching-heading">Teaching</h2>
+      <p>I am not teaching anything at the moment, so outside and have a good time!</p>
+    </section>
   </main>
+
+  <script>
+    (() => {
+      const bar = document.querySelector('.teaching-tabs');
+      const tabs = Array.from(bar.querySelectorAll('a'));
+      const panels = tabs.map(tab => document.getElementById(tab.hash.slice(1)));
+
+      // The links also work as section anchors without JavaScript.
+      bar.setAttribute('role', 'tablist');
+      tabs.forEach((tab, i) => {
+        tab.setAttribute('role', 'tab');
+        tab.setAttribute('aria-controls', panels[i].id);
+        panels[i].setAttribute('role', 'tabpanel');
+        panels[i].setAttribute('aria-labelledby', tab.id);
+        panels[i].tabIndex = 0;
+      });
+
+      function show(index) {
+        // A shorter panel must still leave enough room for the current scroll position.
+        if (typeof window.scrollY === 'number' && bar.getBoundingClientRect().bottom > 0) {
+          document.body.style.minHeight = window.scrollY ? 'calc(100vh + ' + window.scrollY + 'px)' : '';
+        }
+        tabs.forEach((tab, i) => {
+          const selected = i === index;
+          tab.setAttribute('aria-selected', String(selected));
+          tab.tabIndex = selected ? 0 : -1;
+          panels[i].hidden = !selected;
+        });
+      }
+
+      function fromURL() {
+        const hash = location.hash;
+        const index = hash ? tabs.findIndex(tab => tab.hash === hash) : 0;
+        if (index !== -1) show(index);
+      }
+
+      function select(index) {
+        const tab = tabs[index];
+        if (location.hash !== tab.hash) {
+          try {
+            history.pushState(null, '', tab.hash);
+          } catch {
+            location.hash = tab.hash;
+          }
+        }
+        show(index);
+        tab.focus({ preventScroll: true });
+      }
+
+      tabs.forEach((tab, i) => {
+        tab.addEventListener('click', event => {
+          if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+          event.preventDefault();
+          select(i);
+        });
+        tab.addEventListener('keydown', event => {
+          if (event.altKey || event.ctrlKey || event.metaKey) return;
+          let next;
+          switch (event.key) {
+            case 'ArrowLeft': next = (i + tabs.length - 1) % tabs.length; break;
+            case 'ArrowRight': next = (i + 1) % tabs.length; break;
+            case 'Home': next = 0; break;
+            case 'End': next = tabs.length - 1; break;
+            case ' ':
+            case 'Enter': next = i; break;
+            default: return;
+          }
+          event.preventDefault();
+          select(next);
+        });
+      });
+
+      show(0);
+      fromURL();
+      window.addEventListener('popstate', fromURL);
+      window.addEventListener('hashchange', fromURL);
+    })();
+  </script>
 
   <script>
     (() => {
